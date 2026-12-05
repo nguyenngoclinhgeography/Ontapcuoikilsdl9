@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Ôn tập cuối kì I – Lịch sử và Địa lí 9</title>
+<style>
+:root{font-family:Arial,"Segoe UI",Tahoma,sans-serif;color:#1b2530;background:#fff;--accent:#1e4367;--line:#d7dfe8;--ok:#19613e;--surface:#fff;--qsize:clamp(32px,3.05vw,49px);--osize:clamp(25px,2.10vw,35px);--asize:clamp(22px,1.86vw,30px)}
+*{box-sizing:border-box}html,body{height:100%;margin:0}button,select{font:inherit}button{cursor:pointer}
+#app{height:100dvh;min-height:520px;display:flex;flex-direction:column;background:var(--surface);max-width:1920px;margin:0 auto}
+#app:not(.started) .top,#app:not(.started) .slide,#app:not(.started) .bottom{display:none}
+#app.started .intro{display:none}
+.intro{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;padding:44px 5vw;background:#fff}
+.intro-title{max-width:1320px;font-size:clamp(49px,5.25vw,91px);font-weight:850;line-height:1.16;letter-spacing:-.025em;color:#1f4267}
+.intro-divider{width:clamp(120px,16vw,280px);height:4px;border-radius:4px;background:#1f4267;margin:36px auto 30px}
+.intro-subtitle{font-size:clamp(29px,3.0vw,52px);font-weight:750;letter-spacing:.005em;line-height:1.2}
+.intro-year{font-size:clamp(23px,1.9vw,33px);color:#536477;margin-top:20px}
+.intro-start{background:var(--accent);color:#fff;border:0;border-radius:12px;font-size:clamp(27px,2.3vw,38px);font-weight:750;padding:22px 67px;min-width:300px;margin-top:70px;box-shadow:0 6px 17px #1f42671a;transition:background .15s}
+.intro-start:hover,.intro-start:focus-visible{background:#123452;outline:3px solid #b1c8de;outline-offset:3px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px clamp(22px,3.5vw,68px);border-bottom:1px solid var(--line);min-height:72px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tab{border:0;background:transparent;color:#4b5563;padding:11px 18px;border-radius:8px;font-size:clamp(17px,1.25vw,21px);font-weight:650;white-space:nowrap}
+.tab[aria-selected="true"]{background:#e8eef5;color:#173f69}
+.top-right{display:flex;align-items:center;gap:10px}
+.pick{border:1px solid #cdd4dc;border-radius:8px;padding:10px 12px;background:#fff;color:#253243;max-width:175px;font-weight:600;font-size:19px}
+.fs{width:43px;height:43px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:23px;display:grid;place-items:center}
+.slide{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;padding:clamp(27px,3vw,51px) clamp(29px,5.3vw,104px) 22px;display:flex;flex-direction:column;gap:clamp(20px,2.6vh,32px)}
+.question-label{font-size:clamp(21px,1.66vw,29px);font-weight:850;letter-spacing:.045em;color:#536477;text-transform:uppercase}
+.question{font-size:var(--qsize);font-weight:750;line-height:1.24;letter-spacing:-.02em;max-width:1740px}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.5vh,27px) clamp(18px,2.1vw,34px);max-width:1740px;align-items:stretch}
+.option{display:flex;align-items:flex-start;gap:clamp(14px,1.3vw,24px);padding:clamp(18px,2.3vh,28px) clamp(16px,1.75vw,31px);border:2px solid #d7dfe8;border-radius:13px;background:#fff;font-size:var(--osize);line-height:1.32;transition:background .15s ease,border-color .15s ease}
+.letter{font-size:1.03em;font-weight:850;min-width:clamp(46px,3.7vw,63px);height:clamp(46px,3.7vw,63px);display:grid;place-items:center;line-height:1;border:2px solid #b5c4d2;border-radius:9px;color:#1e4367;background:#f4f7fa;flex-shrink:0}
+.opt-body{flex:1;min-width:0;padding-top:3px}
+.option.right{border-color:var(--ok);background:#ebf6ef}.option.right .letter{border-color:var(--ok);background:var(--ok);color:#fff}.option.right .opt-body{color:#125a33;font-weight:750}
+.option.dim{color:#66727d}
+.answer{background:#f3f7f5;border-left:6px solid var(--ok);border-radius:0 12px 12px 0;padding:clamp(18px,2vw,29px) clamp(21px,2.5vw,37px);font-size:var(--asize);line-height:1.5;max-width:1740px;animation:appear .16s ease-out}
+.answerline{font-weight:830;color:var(--ok);font-size:clamp(25px,2vw,34px)}
+.why{margin-top:12px;color:#344152;font-weight:450}
+.answer ul{margin:12px 0 0;padding-left:1.4em}.answer li{padding:3px 0}.answer li+li{margin-top:8px}
+.notes{font-size:clamp(18px,1.3vw,22px);margin:13px 0 0;color:#485465}
+.compare{display:grid;grid-template-columns:145px minmax(0,1fr) minmax(0,1fr);border-top:1px solid #c9d2dc;border-left:1px solid #c9d2dc;margin-top:16px}
+.compare>div{border-right:1px solid #c9d2dc;border-bottom:1px solid #c9d2dc;padding:13px 16px;font-size:clamp(19px,1.42vw,24px);line-height:1.43}.compare .head{font-weight:750;background:#e5ecf2}.compare .side{font-weight:750;background:#f0f4f7}
+.bottom{border-top:1px solid var(--line);padding:12px clamp(22px,3.5vw,68px);display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:82px;background:#fff}
+.btn{min-height:52px;border-radius:10px;padding:10px clamp(18px,2.0vw,29px);font-size:clamp(19px,1.4vw,24px);font-weight:750;border:1px solid #cbd3dc;color:#182d40;background:#fff;white-space:nowrap}
+.btn:hover:not(:disabled){background:#f0f3f6}.btn:disabled{opacity:.35;cursor:not-allowed}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent);min-width:clamp(190px,21vw,290px)}.btn.primary:hover{background:#153756}
+@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+/* Only long question-and-answer screens compress slightly, after checking actual available space. */
+.slide.tight{gap:17px;padding-top:18px;padding-bottom:11px}
+.slide.tight .question{font-size:clamp(30px,2.55vw,43px);line-height:1.22}
+.slide.tight .option{font-size:clamp(23px,1.8vw,31px);padding:14px 17px;gap:15px;line-height:1.29}
+.slide.tight .letter{min-width:46px;height:46px}
+.slide.tight .answer{font-size:clamp(20px,1.6vw,26px);padding:15px 21px;line-height:1.42}
+.slide.tight .answerline{font-size:clamp(23px,1.9vw,30px)}
+.slide.tight .why{margin-top:8px}
+.slide.tighter{gap:12px;padding-top:14px}
+.slide.tighter .question{font-size:clamp(27px,2.3vw,39px)}
+.slide.tighter .option{font-size:clamp(21px,1.63vw,28px);padding:11px 15px;gap:13px;line-height:1.28}
+.slide.tighter .letter{min-width:42px;height:42px;border-radius:7px}
+.slide.tighter .answer{font-size:clamp(18px,1.47vw,24px);padding:13px 18px}
+/* With long explanatory answers, allow scrolling rather than making text microscopic. */
+@media (max-width:990px){.options{grid-template-columns:1fr}.option{padding:16px 18px}.slide{overflow-y:auto}}
+@media (max-width:740px){#app{min-height:400px}.intro-title{font-size:clamp(38px,9vw,66px)}.intro-subtitle{font-size:clamp(24px,5.4vw,34px)}.intro-year{font-size:20px}.intro-start{font-size:25px;min-width:230px;padding:18px 25px;margin-top:48px}.top{padding:8px 12px;min-height:62px;gap:6px}.tabs{gap:2px}.tab{padding:8px;font-size:12px}.pick{max-width:95px;font-size:13px;padding:7px 4px}.fs{width:32px;height:32px;font-size:17px}.slide{padding:22px 18px;gap:18px}.question{font-size:clamp(23px,5vw,31px)}.option{font-size:clamp(20px,3.5vw,25px);padding:12px;gap:12px}.letter{min-width:38px;height:38px}.answer{font-size:19px;padding:17px}.bottom{padding:9px 12px;min-height:68px;gap:8px}.btn{min-height:46px;padding:9px 10px;font-size:15px}.btn.primary{min-width:140px}.compare{grid-template-columns:64px 1fr 1fr}.compare>div{font-size:14px;padding:7px 5px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Nguyên văn phần tự luận: phân cấp ý chính/ý nhỏ rõ ràng */
+.essayblocks{display:flex;flex-direction:column;gap:12px;margin-top:15px}
+.essayblock{display:flex;align-items:flex-start;gap:13px;font-size:clamp(22px,1.72vw,28px);line-height:1.47;color:#25364b}
+.essayblock.indent{padding-left:34px}
+.bulletmark{flex-shrink:0;color:#1e4367;font-weight:800}
+.slide.tight .essayblock{font-size:clamp(20px,1.56vw,26px)}
+.slide.tighter .essayblock{font-size:clamp(19px,1.4vw,24px)}
+@media(max-width:740px){.essayblock{font-size:20px}.essayblock.indent{padding-left:16px}}
+</style>
+</head>
+<body>
+<div id="app">
+  <section class="intro" id="intro" aria-label="Trang mở đầu">
+    <h1 class="intro-title">ÔN TẬP KIỂM TRA CUỐI KÌ I</h1>
+    <div class="intro-divider" aria-hidden="true"></div>
+    <div class="intro-subtitle">LỊCH SỬ VÀ ĐỊA LÍ 9</div>
+    <div class="intro-year">Năm học 2026 – 2027</div>
+    <button class="intro-start" id="start" type="button">BẮT ĐẦU ÔN TẬP</button>
+  </section>
+  <div class="top">
+    <div class="tabs" role="tablist" aria-label="Phần ôn tập">
+      <button class="tab" data-type="mc" type="button" role="tab">Trắc nghiệm</button>
+      <button class="tab" data-type="essay" type="button" role="tab">Tự luận</button>
+      <button class="tab" data-type="self" type="button" role="tab">Tự tìm hiểu</button>
+    </div>
+    <div class="top-right"><select class="pick" id="jump" aria-label="Chọn câu hỏi"></select><button class="fs" id="full" type="button" title="Toàn màn hình (F)" aria-label="Bật hoặc tắt toàn màn hình">⛶</button></div>
+  </div>
+  <main class="slide" id="slide" tabindex="-1" aria-live="polite"></main>
+  <div class="bottom">
+    <button class="btn" id="prev" type="button">← Câu trước</button>
+    <button class="btn primary" id="reveal" type="button" aria-expanded="false">Hiện đáp án</button>
+    <button class="btn" id="next" type="button">Câu tiếp →</button>
+  </div>
+</div>
+<script>
+'use strict';
+const questions = [
+  {
+    "type": "mc",
+    "num": 1,
+    "question": "Tháng 3 năm 1985, nhân vật nào được bầu làm Tổng Bí thư Đảng Cộng sản Liên Xô và tiến hành công cuộc cải tổ?",
+    "options": {
+      "A": "M. Goóc-ba-chốp.",
+      "B": "V. I. Lê-nin.",
+      "C": "I-u-ri Ga-ga-rin.",
+      "D": "I. Xta-lin."
+    },
+    "answer": "A",
+    "why": "M. Goóc-ba-chốp lên lãnh đạo Liên Xô năm 1985 và khởi xướng công cuộc cải tổ."
+  },
+  {
+    "type": "mc",
+    "num": 2,
+    "question": "Điểm tương đồng mang tính chất quyết định dẫn đến sự sụp đổ của chủ nghĩa xã hội ở cả Liên Xô và Đông Âu là gì?",
+    "options": {
+      "A": "Rơi vào khủng hoảng kinh tế trầm trọng, đời sống nhân dân suy giảm dẫn đến đánh mất niềm tin.",
+      "B": "Sự giải thể của Hội đồng Tương trợ kinh tế (SEV) năm 1991.",
+      "C": "Bị các thế lực bên ngoài tấn công quân sự trực diện.",
+      "D": "Đạt được thỏa thuận tự nguyện giải tán Đảng Cộng sản."
+    },
+    "answer": "A",
+    "why": "Khủng hoảng kinh tế – xã hội kéo dài làm đời sống khó khăn và niềm tin của nhân dân suy giảm; các nguyên nhân sâu xa còn gắn với những hạn chế của mô hình và đường lối quản lí."
+  },
+  {
+    "type": "mc",
+    "num": 3,
+    "question": "Nền kinh tế các nước Tây Âu phục hồi, đạt mức trước chiến tranh vào năm 1950 nhờ Kế hoạch nào?",
+    "options": {
+      "A": "Kế hoạch NATO.",
+      "B": "Kế hoạch Mác-san.",
+      "C": "Kế hoạch SEATO.",
+      "D": "Kế hoạch toàn cầu."
+    },
+    "answer": "B",
+    "why": "Kế hoạch Mác-san hỗ trợ phục hồi kinh tế Tây Âu sau Chiến tranh thế giới thứ hai."
+  },
+  {
+    "type": "mc",
+    "num": 4,
+    "question": "Tại sao trong giai đoạn 1950–1991, kinh tế Mỹ không còn chiếm ưu thế tuyệt đối trong nền kinh tế thế giới?",
+    "options": {
+      "A": "Vì Mỹ đã chuyển giao toàn bộ công nghệ tiên tiến cho các nước đồng minh.",
+      "B": "Vì sự vươn lên mạnh mẽ của các nước Tây Âu và Nhật Bản.",
+      "C": "Vì Mỹ từ bỏ chiến lược phát triển công nghiệp nặng.",
+      "D": "Vì phong trào giải phóng dân tộc cắt đứt nguồn nguyên liệu của Mỹ."
+    },
+    "answer": "B",
+    "why": "Tây Âu và Nhật Bản phục hồi, phát triển nhanh, trở thành các đối thủ cạnh tranh kinh tế lớn của Mỹ."
+  },
+  {
+    "type": "mc",
+    "num": 5,
+    "question": "Cuộc cách mạng nào đã mở đầu cho phong trào đấu tranh chống chế độ độc tài ở khu vực Mỹ La-tinh sau Chiến tranh thế giới thứ hai?",
+    "options": {
+      "A": "Cách mạng Bô-li-vi-a.",
+      "B": "Cách mạng Vê-nê-xu-ê-la.",
+      "C": "Cách mạng Cu-ba.",
+      "D": "Cách mạng Ni-ca-ra-goa."
+    },
+    "answer": "C",
+    "why": "Thắng lợi của Cách mạng Cu-ba năm 1959 trở thành nguồn cổ vũ mạnh mẽ cho phong trào đấu tranh ở Mỹ La-tinh."
+  },
+  {
+    "type": "mc",
+    "num": 6,
+    "question": "Từ sự thất bại của phong trào cách mạng ở Ni-ca-ra-goa vào năm 1990, bài học kinh nghiệm thực tiễn nào cần rút ra cho các cuộc cách mạng dân chủ ở khu vực Mỹ La-tinh?",
+    "options": {
+      "A": "Không được tiến hành đấu tranh vũ trang khi chưa có hiến pháp mới.",
+      "B": "Tuyệt đối không thực hiện liên kết khu vực với các nước láng giềng.",
+      "C": "Cần nâng cao cảnh giác và có chiến lược ứng phó với sự can thiệp từ bên ngoài.",
+      "D": "Phải thiết lập chế độ độc tài quân sự để đối trọng với sức ép từ Mỹ."
+    },
+    "answer": "C",
+    "why": "Các phong trào cách mạng cần giữ vững độc lập tự chủ, đồng thời chủ động ứng phó với sức ép và sự can thiệp từ bên ngoài."
+  },
+  {
+    "type": "mc",
+    "num": 7,
+    "question": "Năm 1957, Liên Xô đã đạt được thành tựu khoa học – công nghệ vĩ đại nào?",
+    "options": {
+      "A": "Phóng thành công vệ tinh nhân tạo.",
+      "B": "Phóng tàu vũ trụ có người lái vào quỹ đạo Trái Đất.",
+      "C": "Điện khí hóa thành công toàn quốc.",
+      "D": "Trở thành cường quốc công nghiệp thứ nhất thế giới."
+    },
+    "answer": "A",
+    "why": "Năm 1957, Liên Xô phóng vệ tinh nhân tạo Sputnik 1; năm 1961 mới đưa người đầu tiên bay vào vũ trụ."
+  },
+  {
+    "type": "mc",
+    "num": 8,
+    "question": "Tình trạng bất bình và các cuộc bãi công, biểu tình của công nhân xuất hiện ở Đông Âu từ cuối những năm 70 xuất phát từ nguyên nhân sâu xa nào?",
+    "options": {
+      "A": "Do sự can thiệp quân sự của Liên Xô.",
+      "B": "Do nhân dân đòi mở rộng hệ thống giáo dục đại học.",
+      "C": "Do khủng hoảng kinh tế làm cho đời sống nhân dân khó khăn, niềm tin giảm sút.",
+      "D": "Do nhà nước yêu cầu công nhân làm việc không có lương."
+    },
+    "answer": "C",
+    "why": "Kinh tế trì trệ, thiếu hàng hóa và đời sống khó khăn làm gia tăng sự bất mãn trong xã hội."
+  },
+  {
+    "type": "mc",
+    "num": 9,
+    "question": "Xu hướng liên kết kinh tế ở Tây Âu xuất hiện đầu tiên với việc thành lập tổ chức nào vào năm 1951?",
+    "options": {
+      "A": "Liên minh châu Âu (EU).",
+      "B": "Cộng đồng Kinh tế châu Âu.",
+      "C": "Cộng đồng Than – Thép châu Âu.",
+      "D": "Tổ chức Hiệp ước Bắc Đại Tây Dương (NATO)."
+    },
+    "answer": "C",
+    "why": "Cộng đồng Than – Thép châu Âu được thành lập năm 1951, là một bước khởi đầu quan trọng của liên kết châu Âu."
+  },
+  {
+    "type": "mc",
+    "num": 10,
+    "question": "Đánh giá tổng quát nhất về đường lối phát triển chung của cả Mỹ và Tây Âu trong giai đoạn 1945–1991 là gì?",
+    "options": {
+      "A": "Đều ưu tiên phát triển kinh tế làm nền tảng sức mạnh, đồng thời có sự điều chỉnh sâu sắc về chiến lược đối ngoại và liên kết quốc tế.",
+      "B": "Đều rơi vào suy thoái triền miên và đánh mất hoàn toàn vai trò lãnh đạo thế giới.",
+      "C": "Chỉ tập trung duy nhất vào chạy đua vũ trang, hoàn toàn phớt lờ việc phát triển kinh tế dân sinh.",
+      "D": "Xóa bỏ hoàn toàn mâu thuẫn nội bộ giai cấp để tập trung toàn lực đối phó với bên ngoài."
+    },
+    "answer": "A",
+    "why": "Mỹ và Tây Âu đều chú trọng phát triển kinh tế; chính sách đối ngoại và liên kết quốc tế có những điều chỉnh theo từng giai đoạn."
+  },
+  {
+    "type": "mc",
+    "num": 11,
+    "question": "Ngày 1-1-1959, sự kiện lịch sử trọng đại nào đã diễn ra ở Cu-ba?",
+    "options": {
+      "A": "Phi-đen Cát-xtơ-rô tấn công pháo đài Môn-ca-đa.",
+      "B": "Các chiến sĩ yêu nước trở về trên tàu Gran-ma.",
+      "C": "Cu-ba chính thức ban hành Hiến pháp mới.",
+      "D": "Nước Cộng hòa Cu-ba được thành lập."
+    },
+    "answer": "D",
+    "why": "Ngày 1/1/1959, Cách mạng Cu-ba thắng lợi, lật đổ chế độ độc tài Ba-ti-xta; một chính quyền cách mạng được thiết lập, mở ra thời kì độc lập, tự do thực sự. Theo cách trình bày của đề cương, chọn D."
+  },
+  {
+    "type": "mc",
+    "num": 12,
+    "question": "Điểm khác biệt bản chất về nhiệm vụ cách mạng mặt trận dân tộc dân chủ của khu vực Mỹ La-tinh so với khu vực Đông Nam Á sau Chiến tranh thế giới thứ hai là gì?",
+    "options": {
+      "A": "Mỹ La-tinh tập trung đấu tranh lật đổ chế độ độc tài phản động thân Mỹ để giành độc lập dân chủ thực tế.",
+      "B": "Mỹ La-tinh chủ yếu chiến đấu chống lại ách tái chiếm vũ trang trực tiếp của thực dân Anh và Hà Lan.",
+      "C": "Mỹ La-tinh tập trung đấu tranh xóa bỏ chế độ phân biệt chủng tộc để giành quyền bình đẳng.",
+      "D": "Đông Nam Á ưu tiên hàng đầu cho việc thiết lập các chế độ độc tài quân sự bảo hộ hạt nhân."
+    },
+    "answer": "A",
+    "why": "Nhiều nước Mỹ La-tinh đã giành độc lập về hình thức nhưng còn lệ thuộc và chịu sự chi phối từ bên ngoài; Đông Nam Á phải chống chủ nghĩa thực dân, giành và bảo vệ độc lập."
+  },
+  {
+    "type": "mc",
+    "num": 13,
+    "question": "Chính sách đối ngoại nổi bật của Ấn Độ từ sau khi giành độc lập là:",
+    "options": {
+      "A": "Thực hiện chính sách hòa bình, trung lập tích cực.",
+      "B": "Tăng cường chạy đua vũ trang.",
+      "C": "Không ủng hộ phong trào giải phóng dân tộc thế giới.",
+      "D": "Mở rộng quan hệ hợp tác với các nước trên thế giới."
+    },
+    "answer": "A",
+    "why": "Ấn Độ theo đuổi chính sách hòa bình và không liên kết, không đứng vào các khối quân sự đối đầu."
+  },
+  {
+    "type": "mc",
+    "num": 14,
+    "question": "Nguyên nhân cơ bản nhất đưa nền kinh tế Nhật Bản phát triển “thần kỳ” trong những năm 60–70 của thế kỉ XX là gì?",
+    "options": {
+      "A": "Biết áp dụng khoa học – kĩ thuật để tăng năng suất, cải tiến kĩ thuật và hạ giá thành hàng hóa.",
+      "B": "Biết lợi dụng vốn của nước ngoài để đầu tư vào những ngành công nghiệp then chốt.",
+      "C": "Biết “len lách” xâm nhập thị trường các nước đang phát triển.",
+      "D": "Nhờ những cải cách dân chủ đã thực hiện trong những năm 1945–1952."
+    },
+    "answer": "A",
+    "why": "Áp dụng nhanh thành tựu khoa học – kĩ thuật vào sản xuất góp phần nâng cao năng suất, chất lượng và sức cạnh tranh."
+  },
+  {
+    "type": "mc",
+    "num": 15,
+    "question": "Ý nào sau đây không phải là biện pháp khôi phục đất nước của Nhật Bản sau Chiến tranh thế giới thứ hai?",
+    "options": {
+      "A": "Phát động các cuộc chiến tranh xâm lược.",
+      "B": "Thực hiện cải cách ruộng đất.",
+      "C": "Xóa bỏ chủ nghĩa quân phiệt.",
+      "D": "Giải tán lực lượng vũ trang."
+    },
+    "answer": "A",
+    "why": "Sau chiến tranh, Nhật Bản thực hiện các cải cách dân chủ và xây dựng lại đất nước, không lấy chiến tranh xâm lược làm biện pháp phục hồi."
+  },
+  {
+    "type": "mc",
+    "num": 16,
+    "question": "Vùng Trung du và miền núi phía Bắc gồm bao nhiêu tỉnh?",
+    "options": {
+      "A": "7 tỉnh.",
+      "B": "8 tỉnh.",
+      "C": "9 tỉnh.",
+      "D": "10 tỉnh."
+    },
+    "answer": "C",
+    "why": "Theo phân vùng hiện hành sau sắp xếp đơn vị hành chính năm 2025, vùng gồm 9 tỉnh."
+  },
+  {
+    "type": "mc",
+    "num": 17,
+    "question": "Quốc lộ 1A là quốc lộ có đặc điểm nào sau đây?",
+    "options": {
+      "A": "Chạy từ Lạng Sơn đến Cà Mau.",
+      "B": "Chạy từ Lạng Sơn đến Cần Thơ.",
+      "C": "Chạy từ Cao Bằng đến Cà Mau.",
+      "D": "Chạy từ Cao Bằng đến Cần Thơ."
+    },
+    "answer": "A",
+    "why": "Quốc lộ 1A là trục giao thông đường bộ Bắc – Nam, nối khu vực Lạng Sơn với Cà Mau."
+  },
+  {
+    "type": "mc",
+    "num": 18,
+    "question": "Loại hình bưu chính – viễn thông nào sau đây phát triển nhanh nhất hiện nay?",
+    "options": {
+      "A": "Gửi thư và bưu phẩm.",
+      "B": "Viễn thông di động.",
+      "C": "Truyền hình cáp.",
+      "D": "Viễn thông cố định."
+    },
+    "answer": "B",
+    "why": "Viễn thông di động phát triển mạnh nhờ sự phổ biến của điện thoại thông minh và mạng di động."
+  },
+  {
+    "type": "mc",
+    "num": 19,
+    "question": "Năm 2024, diện tích tự nhiên của vùng Trung du và miền núi phía Bắc chiếm khoảng bao nhiêu phần trăm diện tích cả nước?",
+    "options": {
+      "A": "12,4%.",
+      "B": "76,1%.",
+      "C": "36,0%.",
+      "D": "27,9%."
+    },
+    "answer": "D",
+    "why": "Theo số liệu của đề cương, vùng có khoảng 92,5 nghìn km², tương đương 27,9% diện tích cả nước (năm 2024)."
+  },
+  {
+    "type": "mc",
+    "num": 20,
+    "question": "Vùng Trung du và miền núi phía Bắc tiếp giáp trên đất liền với hai quốc gia là:",
+    "options": {
+      "A": "Trung Quốc và Myanmar.",
+      "B": "Trung Quốc và Campuchia.",
+      "C": "Trung Quốc và Thái Lan.",
+      "D": "Trung Quốc và Lào."
+    },
+    "answer": "D",
+    "why": "Vùng nằm ở phía bắc nước ta và có đường biên giới trên đất liền với Trung Quốc và Lào."
+  },
+  {
+    "type": "mc",
+    "num": 21,
+    "question": "Vùng nào dưới đây ở nước ta có trữ lượng thủy điện lớn nhất cả nước?",
+    "options": {
+      "A": "Đồng bằng sông Cửu Long.",
+      "B": "Nam Trung Bộ.",
+      "C": "Trung du và miền núi phía Bắc.",
+      "D": "Bắc Trung Bộ."
+    },
+    "answer": "C",
+    "why": "Địa hình núi cao, dốc cùng các hệ thống sông lớn tạo tiềm năng thủy điện nổi bật cho vùng."
+  },
+  {
+    "type": "mc",
+    "num": 22,
+    "question": "Vùng Trung du và miền núi phía Bắc bao gồm hai tiểu vùng:",
+    "options": {
+      "A": "Đông Bắc và Đông Nam.",
+      "B": "Đông Nam và Tây Nam.",
+      "C": "Tây Bắc và Tây Nam.",
+      "D": "Đông Bắc và Tây Bắc."
+    },
+    "answer": "D",
+    "why": "Đông Bắc nổi bật với các cánh cung núi; Tây Bắc có địa hình cao và đồ sộ hơn."
+  },
+  {
+    "type": "mc",
+    "num": 23,
+    "question": "Loại khoáng sản nào sau đây có trữ lượng rất lớn, phân bố chủ yếu tại tỉnh Lào Cai?",
+    "options": {
+      "A": "A-pa-tít.",
+      "B": "Bô-xít.",
+      "C": "Dầu mỏ.",
+      "D": "Than đá."
+    },
+    "answer": "A",
+    "why": "Lào Cai có các mỏ a-pa-tít lớn, là nguyên liệu quan trọng cho công nghiệp sản xuất phân bón."
+  },
+  {
+    "type": "mc",
+    "num": 24,
+    "question": "Trung du và miền núi phía Bắc có kiểu khí hậu nào dưới đây?",
+    "options": {
+      "A": "Nhiệt đới ẩm gió mùa.",
+      "B": "Cận nhiệt đới ẩm gió mùa.",
+      "C": "Ôn đới gió mùa trên núi.",
+      "D": "Nhiệt đới cận xích đạo."
+    },
+    "answer": "A",
+    "why": "Khí hậu chung của vùng là nhiệt đới ẩm gió mùa, mùa đông lạnh; ở vùng núi cao còn phân hóa thành các đai khí hậu lạnh hơn."
+  },
+  {
+    "type": "mc",
+    "num": 25,
+    "question": "Đồng bằng sông Hồng là vùng có diện tích:",
+    "options": {
+      "A": "Lớn nhất nước ta.",
+      "B": "Nhỏ nhất nước ta.",
+      "C": "Bằng Đông Nam Bộ.",
+      "D": "Lớn hơn Bắc Trung Bộ."
+    },
+    "answer": "B",
+    "why": "Đồng bằng sông Hồng có diện tích nhỏ nhất trong các vùng kinh tế – xã hội hiện hành."
+  },
+  {
+    "type": "mc",
+    "num": 26,
+    "question": "Vị trí địa lí vùng Đồng bằng sông Hồng:",
+    "options": {
+      "A": "Phía tây có vùng biển thuộc vịnh Bắc Bộ.",
+      "B": "Phía bắc tiếp giáp Nam Trung Bộ.",
+      "C": "Tiếp giáp nước láng giềng Trung Quốc.",
+      "D": "Thuộc vùng khí hậu Tây và Trung Bắc Bộ."
+    },
+    "answer": "C",
+    "why": "Theo phân vùng mới có Quảng Ninh, Đồng bằng sông Hồng tiếp giáp Trung Quốc và vịnh Bắc Bộ."
+  },
+  {
+    "type": "mc",
+    "num": 27,
+    "question": "Địa hình vùng Đồng bằng sông Hồng có đặc điểm nào sau đây?",
+    "options": {
+      "A": "Đồng bằng xen kẽ cao nguyên, độ dốc khá lớn.",
+      "B": "Đồng bằng ven biển, tập trung nhiều cồn cát.",
+      "C": "Đồng bằng hạ lưu sông Mê Công, gập ghềnh.",
+      "D": "Đồng bằng châu thổ, tương đối bằng phẳng."
+    },
+    "answer": "D",
+    "why": "Phần đồng bằng châu thổ do phù sa hệ thống sông Hồng – sông Thái Bình bồi đắp, địa hình tương đối bằng phẳng."
+  },
+  {
+    "type": "mc",
+    "num": 28,
+    "question": "Vùng Đồng bằng sông Hồng bao gồm Thủ đô Hà Nội, thành phố Hải Phòng, thành phố Bắc Ninh, thành phố Quảng Ninh và 2 tỉnh nào sau đây?",
+    "options": {
+      "A": "Vĩnh Phúc, Lạng Sơn.",
+      "B": "Hưng Yên, Ninh Bình.",
+      "C": "Hà Nam, Thanh Hóa.",
+      "D": "Thái Nguyên, Phú Thọ."
+    },
+    "answer": "B",
+    "why": "Hai địa phương cần điền là Hưng Yên và Ninh Bình. Từ tháng 9/2026, Quảng Ninh và Bắc Ninh đã trở thành thành phố trực thuộc Trung ương, theo Nghị quyết 36/2026/QH16 và 39/2026/QH16."
+  },
+  {
+    "type": "mc",
+    "num": 29,
+    "question": "Khí hậu của vùng Đồng bằng sông Hồng có đặc điểm nổi bật nào sau đây?",
+    "options": {
+      "A": "Ôn đới lục địa, mùa đông kéo dài và tuyết rơi.",
+      "B": "Cận xích đạo gió mùa, nắng nóng quanh năm.",
+      "C": "Nhiệt đới ẩm gió mùa, có một mùa đông lạnh.",
+      "D": "Nhiệt đới khô, lượng mưa vô cùng thấp."
+    },
+    "answer": "C",
+    "why": "Vùng có khí hậu nhiệt đới ẩm gió mùa nhưng chịu tác động rõ nét của gió mùa Đông Bắc, tạo nên mùa đông lạnh."
+  },
+  {
+    "type": "mc",
+    "num": 30,
+    "question": "Loại đất nào chiếm phần lớn diện tích và đóng vai trò quan trọng nhất trong sản xuất cây lương thực ở Đồng bằng sông Hồng?",
+    "options": {
+      "A": "Đất mặn, đất phèn.",
+      "B": "Đất xám trên phù sa cổ.",
+      "C": "Đất feralit.",
+      "D": "Đất phù sa."
+    },
+    "answer": "D",
+    "why": "Đất phù sa màu mỡ thuận lợi cho trồng lúa và nhiều loại cây lương thực, thực phẩm."
+  },
+  {
+    "type": "essay",
+    "num": 1,
+    "question": "Chiến tranh lạnh đã để lại những hậu quả nặng nề nào đối với cục diện thế giới và sự phát triển của các quốc gia?",
+    "title": "Hướng dẫn trả lời",
+    "blocks": [
+      {
+        "level": 0,
+        "text": "Đối với cục diện toàn cầu: Chiến tranh lạnh đã đẩy thế giới vào tình trạng luôn căng thẳng, đối đầu giữa hai phe đối lập. Tình trạng này làm xuất hiện nguy cơ của một cuộc chiến tranh thế giới mới và trực tiếp làm bùng nổ các cuộc chiến tranh, xung đột cục bộ ở khắp các khu vực trên phạm vi toàn cầu. "
+      },
+      {
+        "level": 0,
+        "text": "Đối với các quốc gia: Cuộc đối đầu này đưa đến sự chia cắt lãnh thổ, chia rẽ tình cảm dân tộc và kích động các xung đột tôn giáo ở nhiều quốc gia, khu vực với những hệ luỵ vô cùng sâu sắc và lâu dài. "
+      }
+    ]
+  },
+  {
+    "type": "essay",
+    "num": 2,
+    "question": "Tóm tắt tình hình kinh tế và khoa học công nghệ của Nhật Bản từ năm 1953 đến năm 1991?",
+    "title": "Hướng dẫn trả lời",
+    "blocks": [
+      {
+        "level": 0,
+        "text": "Kinh tế "
+      },
+      {
+        "level": 1,
+        "text": "Giai đoạn 1953 – thập niên 60 (Giai đoạn phát triển \"thần kì\"):Nền kinh tế bứt phá mạnh mẽ, Nhật vươn lên đứng thứ hai thế giới sau Mỹ."
+      },
+      {
+        "level": 1,
+        "text": "Giai đoạn đầu những năm 70 đến năm 1991: Nhật Bản  trở thành một trong ba trung tâm kinh tế – tài chính lớn của thế giới. "
+      },
+      {
+        "level": 0,
+        "text": "Khoa học – công nghệ"
+      },
+      {
+        "level": 1,
+        "text": "Nhật Bản coi khoa học – công nghệ là đòn bẩy chiến lược để phát triển kinh tế. Bên cạnh việc khuyến khích các phát minh trong nước, Nhật Bản đẩy mạnh mua bằng sáng chế của nước ngoài,  tập trung đầu tư nghiên cứu trong lĩnh vực ứng dụng dân dụng."
+      }
+    ]
+  },
+  {
+    "type": "essay",
+    "num": 3,
+    "question": "Địa hình và khí hậu giữa khu vực Đông Bắc và Tây Bắc thuộc vùng Trung du và miền núi phía Bắc ",
+    "title": "Hướng dẫn trả lời",
+    "rows": [
+      {
+        "label": "Địa hình",
+        "east": "Chủ yếu là núi trung bình và núi thấp, nổi bật với các dãy núi hướng vòng cung. Khu vực trung du có địa hình đồi bát úp rộng lớn. Phổ biến địa hình các-xtơ ở Cao Bằng, Tuyên Quang.",
+        "west": "Địa hình cao và đồ sộ nhất nước ta (dãy Hoàng Liên Sơn), hướng nghiêng chung là tây bắc - đông nam. Địa hình chia cắt hiểm trở, xen kẽ nhiều cao nguyên."
+      },
+      {
+        "label": "Khí hậu",
+        "east": "Khí hậu nhiệt đới ẩm gió mùa, chịu ảnh hưởng mạnh mẽ nhất của gió mùa Đông Bắc nên có mùa đông lạnh nhất nước ta.",
+        "west": "Khí hậu nhiệt đới ẩm gió mùa nhưng ít chịu tác động của gió mùa Đông Bắc hơn (do dãy Hoàng Liên Sơn chắn gió). Khí hậu phân hóa sâu sắc theo độ cao và đầu mùa hạ chịu ảnh hưởng của gió Tây khô nóng."
+      }
+    ]
+  },
+  {
+    "type": "essay",
+    "num": 4,
+    "question": "Đặc điểm nguồn lao động vùng Đồng bằng sông Hồng.",
+    "title": "Hướng dẫn trả lời",
+    "blocks": [
+      {
+        "level": 0,
+        "text": "Số lượng dồi dào: Khoảng 12,3 triệu người từ 15 tuổi trở lên, chiếm 49,6% tổng số dân toàn vùng (năm 2024)"
+      },
+      {
+        "level": 0,
+        "text": "Chất lượng: Có nhiều kinh nghiệm sản xuất nông nghiệp, tiểu thủ công nghiệp; tỉ lệ lao động qua đào tạo đứng đầu cả nước. "
+      },
+      {
+        "level": 0,
+        "text": "Phân bố: Lao động công nghiệp, xây dựng và dịch vụ chiếm tỉ lệ lớn; trình độ cao tập trung ở Hà Nội và Hải Phòng."
+      }
+    ]
+  },
+  {
+    "type": "self",
+    "num": 1,
+    "question": "Sự can thiệp và mở rộng ảnh hưởng của Mỹ và Liên Xô trong thời kì Chiến tranh lạnh (1947–1989) đã tác động như thế nào đến tình hình Việt Nam?",
+    "title": "Gợi ý",
+    "bullets": [
+      "Việt Nam trở thành một trong những điểm nóng của Chiến tranh lạnh.",
+      "Mỹ can thiệp quân sự và tiến hành chiến tranh ở Việt Nam; Liên Xô ủng hộ, hỗ trợ Việt Nam trong cuộc đấu tranh.",
+      "Chiến tranh gây tổn thất nặng nề, đồng thời gắn với cuộc đấu tranh giành độc lập, thống nhất đất nước."
+    ],
+    "why": "Nêu rõ hai hình thức tác động khác nhau của Mỹ và Liên Xô, tránh đánh đồng vai trò."
+  },
+  {
+    "type": "self",
+    "num": 2,
+    "question": "Sự can thiệp và mở rộng ảnh hưởng của Mỹ và Liên Xô trong thời kì Chiến tranh lạnh đã tác động như thế nào đến tình hình bán đảo Triều Tiên?",
+    "title": "Gợi ý",
+    "bullets": [
+      "Bán đảo Triều Tiên bị chia cắt thành hai nhà nước năm 1948 trong bối cảnh đối đầu Đông – Tây.",
+      "Chiến tranh Triều Tiên diễn ra từ năm 1950 đến năm 1953, có sự tham gia, hỗ trợ từ các bên liên quan.",
+      "Hiệp định đình chiến năm 1953 không tạo ra hiệp ước hòa bình, nên tình trạng chia cắt và căng thẳng vẫn kéo dài."
+    ],
+    "why": "Từ khóa: chia cắt – chiến tranh 1950–1953 – hệ lụy lâu dài."
+  },
+  {
+    "type": "self",
+    "num": 3,
+    "question": "Em hãy cho biết thế mạnh nông nghiệp đặc thù từ sự phân hóa địa hình và khí hậu của vùng Trung du và miền núi phía Bắc.",
+    "title": "Gợi ý",
+    "bullets": [
+      "Khí hậu phân hóa theo độ cao thuận lợi cho cây chè, cây dược liệu, cây ăn quả cận nhiệt và ôn đới.",
+      "Đồi núi, đồng cỏ và cao nguyên tạo điều kiện chăn nuôi gia súc lớn.",
+      "Các thung lũng, cánh đồng giữa núi phù hợp với trồng lúa, ngô và cây lương thực."
+    ],
+    "why": "Liên hệ điều kiện tự nhiên với loại cây trồng, vật nuôi phù hợp."
+  },
+  {
+    "type": "self",
+    "num": 4,
+    "question": "Em hãy cho biết những ảnh hưởng của nguồn lao động đến sự phát triển kinh tế – xã hội của vùng Đồng bằng sông Hồng.",
+    "title": "Gợi ý",
+    "bullets": [
+      "Nguồn lao động đông, trình độ khá cao tạo thuận lợi phát triển công nghiệp, dịch vụ và thu hút đầu tư.",
+      "Kinh nghiệm sản xuất góp phần nâng cao hiệu quả nông nghiệp và các ngành nghề truyền thống.",
+      "Lao động đông cũng đặt ra sức ép về việc làm, đào tạo nghề, nhà ở và hạ tầng đô thị."
+    ],
+    "why": "Nêu cả thuận lợi và khó khăn để câu trả lời cân đối."
+  }
+];
+const sections=[{type:'mc',label:'TRẮC NGHIỆM'},{type:'essay',label:'TỰ LUẬN'},{type:'self',label:'TỰ TÌM HIỂU'}];
+let index=0,opened=false,started=false;
+const $=s=>document.querySelector(s);
+const slide=$('#slide'), reveal=$('#reveal'),jump=$('#jump');
+function escapeHtml(x){return String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function sectionOf(q){return sections.find(x=>x.type===q.type)}
+function sectionItems(type){return questions.filter(q=>q.type===type)}
+function toIndex(type,num=1){return questions.findIndex(q=>q.type===type&&q.num===num)}
+function heading(q){return '<div class="question-label">Câu '+String(q.num).padStart(2,'0')+'</div><div class="question">'+escapeHtml(q.question)+'</div>';}
+function optMarkup(q){return '<div class="options">'+Object.entries(q.options).map(([letter,txt])=>'<div class="option '+(opened?(letter===q.answer?'right':'dim'):'')+'"><span class="letter">'+letter+'.</span><span class="opt-body">'+escapeHtml(txt)+'</span></div>').join('')+'</div>';}
+function answerMarkup(q){
+ if(q.type==='mc')return '<section class="answer"><div class="answerline">Đáp án: '+q.answer+'</div><div class="why">'+escapeHtml(q.why)+'</div></section>';
+ let text='<section class="answer"><div class="answerline">'+escapeHtml(q.title)+'</div>';
+ if(q.blocks)text+='<div class="essayblocks">'+q.blocks.map(b=>'<div class="essayblock '+(b.level?'indent':'')+'"><span class="bulletmark">'+(b.level?'–':'−')+'</span><span>'+escapeHtml(b.text)+'</span></div>').join('')+'</div>';
+ if(q.bullets)text+='<ul>'+q.bullets.map(b=>'<li>'+escapeHtml(b)+'</li>').join('')+'</ul>';
+ if(q.rows)text+='<div class="compare"><div class="head"></div><div class="head">ĐÔNG BẮC</div><div class="head">TÂY BẮC</div>'+q.rows.map(row=>'<div class="side">'+escapeHtml(row.label)+'</div><div>'+escapeHtml(row.east)+'</div><div>'+escapeHtml(row.west)+'</div>').join('')+'</div>';
+ if(q.why)text+='<p class="notes">'+escapeHtml(q.why)+'</p>';
+ return text+'</section>';
+}
+function render(rebuildJump=true){
+ const q=questions[index], list=sectionItems(q.type),sectionIndex=list.findIndex(x=>x.num===q.num);
+ for(const el of document.querySelectorAll('.tab')){const active=el.dataset.type===q.type;el.setAttribute('aria-selected',String(active));}
+ if(rebuildJump){jump.innerHTML=list.map((o,i)=>'<option value="'+o.num+'">Câu '+String(o.num).padStart(2,'0')+' / '+list.length+'</option>').join('');}
+ jump.value=q.num;
+ slide.innerHTML=heading(q)+(q.type==='mc'?optMarkup(q):'')+(opened?answerMarkup(q):'');
+ slide.classList.remove('tight','tighter');
+ if(slide.scrollHeight>slide.clientHeight+3)slide.classList.add('tight');
+ if(slide.scrollHeight>slide.clientHeight+3)slide.classList.add('tighter');
+ slide.scrollTop=0;
+ reveal.textContent=opened?'Ẩn đáp án':q.type==='self'?'Hiện gợi ý':'Hiện đáp án';reveal.setAttribute('aria-expanded',String(opened));
+ $('#prev').disabled=index===0;$('#next').disabled=index===questions.length-1;
+ document.title='Câu '+q.num+' – '+sectionOf(q).label+' – Ôn tập Lịch sử và Địa lí 9';
+}
+function go(i){if(i<0||i>=questions.length)return;index=i;opened=false;render(true)}
+function toggle(){opened=!opened;render(false)}
+function startQuiz(){if(started)return;started=true;$('#app').classList.add('started');go(0);}
+$('#start').addEventListener('click',startQuiz);
+$('#prev').addEventListener('click',()=>go(index-1));$('#next').addEventListener('click',()=>go(index+1));reveal.addEventListener('click',toggle);
+for(const button of document.querySelectorAll('.tab'))button.addEventListener('click',()=>go(toIndex(button.dataset.type)));
+jump.addEventListener('change',()=>go(toIndex(questions[index].type,Number(jump.value))));
+$('#full').addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){}});
+document.addEventListener('keydown',e=>{
+ if(!started){if(e.key==='Enter'||e.code==='Space'||e.key==='ArrowRight'){e.preventDefault();startQuiz();}else if(e.key.toLowerCase()==='f'){e.preventDefault();$('#full').click();}return;}
+ if(['SELECT','INPUT','TEXTAREA'].includes(document.activeElement?.tagName))return;
+ if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(index+1)}
+ else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(index-1)}
+ else if(e.code==='Space'){e.preventDefault();toggle()}
+ else if(e.key==='Enter'){e.preventDefault();if(!opened){opened=true;render(false)}else{go(index+1)}}
+ else if(e.key.toLowerCase()==='f'){e.preventDefault();$('#full').click()}
+ else if(e.key==='Home'){e.preventDefault();go(0)}else if(e.key==='End'){e.preventDefault();go(questions.length-1)}
+});
+let tx=0;slide.addEventListener('touchstart',e=>{if(e.touches.length===1)tx=e.touches[0].clientX},{passive:true});slide.addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>105){if(dx<0)go(index+1);else go(index-1)}},{passive:true});
+document.title='Ôn tập kiểm tra cuối kì I – Lịch sử và Địa lí 9';
+</script>
+</body>
+</html>
