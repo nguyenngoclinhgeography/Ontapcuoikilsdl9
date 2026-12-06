@@ -72,6 +72,34 @@
 .slide.tight .essayblock{font-size:clamp(20px,1.56vw,26px)}
 .slide.tighter .essayblock{font-size:clamp(19px,1.4vw,24px)}
 @media(max-width:740px){.essayblock{font-size:20px}.essayblock.indent{padding-left:16px}}
+
+/* Chi hien thi nguyen van goi y tu tim hieu, moi y cach nhau de doc tren may chieu. */
+.self-lines{display:flex;flex-direction:column;gap:clamp(13px,2vh,23px);margin-top:17px}
+.self-line{display:flex;align-items:flex-start;gap:clamp(11px,1.3vw,22px);font-size:clamp(23px,1.8vw,30px);line-height:1.5;color:#25364b}
+.self-marker{flex:0 0 22px;font-weight:800;color:#1e4367;text-align:center}
+.self-line.no-marker{font-weight:750}
+.self-line.no-marker .self-marker{display:none}
+.slide.tight .self-line{font-size:clamp(21px,1.62vw,27px);line-height:1.41}
+.slide.tighter .self-line{font-size:clamp(19px,1.48vw,25px);line-height:1.38}
+@media(max-width:740px){.self-line{font-size:21px}.self-lines{gap:15px}}
+
+/* Ôn tập SGK: tên bài nổi bật ở đầu, nội dung học ở dưới. */
+.review-title{font-size:clamp(41px,3.35vw,58px);font-weight:850;line-height:1.18;color:#173f69;letter-spacing:-.025em;max-width:1720px}
+.review-focus{font-size:clamp(27px,2.05vw,35px);font-weight:750;color:#27394c;line-height:1.3;max-width:1720px}
+.review-location{font-size:clamp(19px,1.35vw,24px);font-weight:600;color:#657386;line-height:1.38}
+.review-topics{display:flex;flex-direction:column;gap:clamp(18px,2.35vh,29px);margin-top:4px;max-width:1700px}
+.review-topic{font-size:clamp(24px,1.82vw,31px);line-height:1.43;color:#253343;padding-left:23px;border-left:4px solid #c6d5e3}
+.review-topic strong{color:#1e4367;font-weight:780}
+.review-related{font-size:clamp(18px,1.25vw,23px);font-weight:600;color:#586a7f;margin-top:7px;line-height:1.45}
+.slide.review-slide{gap:clamp(15px,2.05vh,24px)}
+.slide.review-slide.tight .review-title{font-size:clamp(35px,2.85vw,50px)}
+.slide.review-slide.tight .review-topics{gap:14px}
+.slide.review-slide.tight .review-topic{font-size:clamp(21px,1.62vw,28px);line-height:1.37}
+.slide.review-slide.tighter .review-title{font-size:clamp(31px,2.52vw,44px)}
+.slide.review-slide.tighter .review-focus{font-size:clamp(24px,1.8vw,29px)}
+.slide.review-slide.tighter .review-topics{gap:10px}
+.slide.review-slide.tighter .review-topic{font-size:clamp(20px,1.46vw,25px);line-height:1.34}
+@media(max-width:740px){.review-title{font-size:32px}.review-focus{font-size:24px}.review-location{font-size:18px}.review-topic{font-size:21px;padding-left:14px}.review-related{font-size:17px}}
 </style>
 </head>
 <body>
@@ -85,7 +113,8 @@
   </section>
   <div class="top">
     <div class="tabs" role="tablist" aria-label="Phần ôn tập">
-      <button class="tab" data-type="mc" type="button" role="tab">Trắc nghiệm</button>
+      <button class="tab" data-type="review" type="button" role="tab">Nội dung ôn tập</button>
+       <button class="tab" data-type="mc" type="button" role="tab">Trắc nghiệm</button>
       <button class="tab" data-type="essay" type="button" role="tab">Tự luận</button>
       <button class="tab" data-type="self" type="button" role="tab">Tự tìm hiểu</button>
     </div>
@@ -101,6 +130,394 @@
 <script>
 'use strict';
 const questions = [
+{
+  "type": "review",
+  "num": 1,
+  "question": "Chiến tranh lạnh: nguyên nhân và biểu hiện",
+  "book": "LỊCH SỬ · Bài 9 · Mục 1–2 · SGK trang 41–42",
+  "lesson": "BÀI 9. CHIẾN TRANH LẠNH (1947–1989)",
+  "focus": "Nguyên nhân và biểu hiện",
+  "location": "Lịch sử · Mục 1–2 · SGK trang 41–42",
+  "related": "Tự luận 1; Tự tìm hiểu 1–2",
+  "topics": [
+    [
+      "Nguyên nhân",
+      "Sau Chiến tranh thế giới thứ hai, Mỹ và Liên Xô từ đồng minh chuyển sang đối đầu vì khác biệt về mục tiêu và chiến lược."
+    ],
+    [
+      "Khởi đầu",
+      "Tháng 3/1947, Mỹ công khai thực hiện chiến lược toàn cầu chống Liên Xô và các nước xã hội chủ nghĩa."
+    ],
+    [
+      "Kinh tế",
+      "Mỹ đề ra Kế hoạch Mác-san (1947); Liên Xô và các nước xã hội chủ nghĩa thành lập SEV (1949)."
+    ],
+    [
+      "Chính trị – quân sự",
+      "Hai khối NATO (1949) và Vác-sa-va (1955) đối lập; chạy đua vũ trang, đặc biệt là vũ khí hạt nhân."
+    ]
+  ]
+},
+{
+  "type": "review",
+  "num": 2,
+  "question": "Chiến tranh lạnh: các điểm nóng và hậu quả",
+  "book": "LỊCH SỬ · Bài 9 · Mục 2–3 · SGK trang 42–43",
+  "lesson": "BÀI 9. CHIẾN TRANH LẠNH (1947–1989)",
+  "focus": "Mở rộng ảnh hưởng và hậu quả",
+  "location": "Lịch sử · Mục 2–3 · SGK trang 42–43",
+  "related": "Tự luận 1; Tự tìm hiểu 1–2",
+  "topics": [
+    [
+      "Đức và Triều Tiên",
+      "Đức bị chia cắt; trên bán đảo Triều Tiên hình thành hai nhà nước (1948), rồi chiến tranh bùng nổ (1950–1953)."
+    ],
+    [
+      "Cu-ba và Việt Nam",
+      "Khủng hoảng tên lửa Cu-ba (1962); Việt Nam chịu tác động của sự can thiệp từ Mỹ và sự ủng hộ của Liên Xô."
+    ],
+    [
+      "Hậu quả",
+      "Thế giới căng thẳng và đứng trước nguy cơ chiến tranh; nhiều cuộc chiến tranh cục bộ xảy ra; lãnh thổ, tình cảm dân tộc bị chia cắt."
+    ],
+    [
+      "Kết thúc",
+      "Tháng 12/1989, Mỹ và Liên Xô tuyên bố chấm dứt Chiến tranh lạnh tại cuộc gặp Man-ta."
+    ]
+  ]
+},
+{
+  "type": "review",
+  "num": 3,
+  "question": "Liên Xô: thành tựu từ năm 1945 đến năm 1991",
+  "book": "LỊCH SỬ · Bài 10 · Mục 1 (Chính trị, kinh tế, xã hội và văn hóa) · SGK trang 44–46",
+  "lesson": "BÀI 10. LIÊN XÔ VÀ ĐÔNG ÂU TỪ NĂM 1945 ĐẾN NĂM 1991",
+  "focus": "Thành tựu của Liên Xô",
+  "location": "Lịch sử · Mục 1 · SGK trang 44–46",
+  "related": "Trắc nghiệm 1, 7",
+  "topics": [
+    [
+      "Chính trị",
+      "Sau chiến tranh, Liên Xô xây dựng, củng cố nhà nước và ủng hộ phong trào giải phóng dân tộc."
+    ],
+    [
+      "Kinh tế",
+      "Hoàn thành khôi phục kinh tế sau chiến tranh; đến những năm 1960 là cường quốc công nghiệp thứ hai thế giới."
+    ],
+    [
+      "Khoa học – kĩ thuật",
+      "Năm 1957 phóng thành công vệ tinh nhân tạo; năm 1961 đưa I-u-ri Ga-ga-rin trở thành người đầu tiên bay vào vũ trụ."
+    ],
+    [
+      "Xã hội – văn hóa",
+      "Giáo dục, văn hóa phát triển; trình độ học vấn và đời sống của người dân được nâng lên trong giai đoạn phát triển."
+    ]
+  ]
+},
+{
+  "type": "review",
+  "num": 4,
+  "question": "Liên Xô và Đông Âu: khủng hoảng, sụp đổ",
+  "book": "LỊCH SỬ · Bài 10 · Mục 1–2 · SGK trang 45–48",
+  "lesson": "BÀI 10. LIÊN XÔ VÀ ĐÔNG ÂU TỪ NĂM 1945 ĐẾN NĂM 1991",
+  "focus": "Khủng hoảng và sự sụp đổ",
+  "location": "Lịch sử · Mục 1–2 · SGK trang 45–48",
+  "related": "Trắc nghiệm 1, 2, 8",
+  "topics": [
+    [
+      "Liên Xô",
+      "Từ giữa những năm 1970, kinh tế chậm phát triển; khủng hoảng chính trị, kinh tế, xã hội ngày càng sâu sắc."
+    ],
+    [
+      "Cải tổ",
+      "Tháng 3/1985, M. Goóc-ba-chốp lên lãnh đạo và tiến hành cải tổ nhưng mắc nhiều sai lầm."
+    ],
+    [
+      "Đông Âu",
+      "Sau giai đoạn xây dựng và phát triển, các nước Đông Âu rơi vào trì trệ kinh tế, đời sống khó khăn, bất bình xã hội gia tăng."
+    ],
+    [
+      "Kết cục",
+      "Chế độ xã hội chủ nghĩa ở Đông Âu sụp đổ cuối những năm 1980; Liên bang Xô viết tan rã năm 1991."
+    ]
+  ]
+},
+{
+  "type": "review",
+  "num": 5,
+  "question": "Nước Mỹ từ năm 1945 đến năm 1991",
+  "book": "LỊCH SỬ · Bài 11 · Mục 1 (Nước Mỹ) · SGK trang 49–50",
+  "lesson": "BÀI 11. NƯỚC MỸ VÀ TÂY ÂU TỪ NĂM 1945 ĐẾN NĂM 1991",
+  "focus": "Nước Mỹ",
+  "location": "Lịch sử · Mục 1 · SGK trang 49–50",
+  "related": "Trắc nghiệm 4, 10",
+  "topics": [
+    [
+      "Kinh tế sau chiến tranh",
+      "Mỹ vươn lên đứng đầu thế giới tư bản về kinh tế, khoa học và công nghệ."
+    ],
+    [
+      "Từ những năm 1950",
+      "Ưu thế kinh tế không còn tuyệt đối do sự phục hồi và vươn lên của Tây Âu, Nhật Bản cùng nhiều yếu tố khác."
+    ],
+    [
+      "Chính trị – đối ngoại",
+      "Chính quyền luân phiên giữa hai đảng lớn; theo đuổi chiến lược toàn cầu trong bối cảnh Chiến tranh lạnh."
+    ],
+    [
+      "Ghi nhớ",
+      "Thế mạnh kinh tế và sự điều chỉnh chiến lược đối ngoại là những đặc điểm cần so sánh với Tây Âu."
+    ]
+  ]
+},
+{
+  "type": "review",
+  "num": 6,
+  "question": "Tây Âu: phục hồi và liên kết kinh tế",
+  "book": "LỊCH SỬ · Bài 11 · Mục 2 (Tây Âu) · SGK trang 51",
+  "lesson": "BÀI 11. NƯỚC MỸ VÀ TÂY ÂU TỪ NĂM 1945 ĐẾN NĂM 1991",
+  "focus": "Tây Âu",
+  "location": "Lịch sử · Mục 2 · SGK trang 51",
+  "related": "Trắc nghiệm 3, 9, 10",
+  "topics": [
+    [
+      "Phục hồi sau chiến tranh",
+      "Nhận viện trợ theo Kế hoạch Mác-san; đến khoảng năm 1950, kinh tế nhiều nước Tây Âu phục hồi."
+    ],
+    [
+      "Liên kết ban đầu",
+      "Năm 1951 thành lập Cộng đồng Than – Thép châu Âu, mở đầu quá trình liên kết kinh tế châu Âu."
+    ],
+    [
+      "Phát triển liên kết",
+      "Năm 1957 thành lập Cộng đồng Kinh tế châu Âu (EEC); quá trình hợp tác và liên kết ngày càng mở rộng."
+    ],
+    [
+      "Đặc điểm chung",
+      "Chú trọng phục hồi, phát triển kinh tế và tăng cường hợp tác giữa các quốc gia."
+    ]
+  ]
+},
+{
+  "type": "review",
+  "num": 7,
+  "question": "Mỹ La-tinh và Cách mạng Cu-ba",
+  "book": "LỊCH SỬ · Bài 12 · Mục 1 (Khu vực Mỹ La-tinh) · SGK trang 52–54",
+  "lesson": "BÀI 12. KHU VỰC MỸ LA-TINH VÀ CHÂU Á TỪ NĂM 1945 ĐẾN NĂM 1991",
+  "focus": "Mỹ La-tinh và Cách mạng Cu-ba",
+  "location": "Lịch sử · Mục 1 · SGK trang 52–54",
+  "related": "Trắc nghiệm 5, 6, 11, 12",
+  "topics": [
+    [
+      "Đặc điểm đấu tranh",
+      "Nhiều nước Mỹ La-tinh đấu tranh chống các chế độ độc tài thân Mỹ và sự can thiệp từ bên ngoài."
+    ],
+    [
+      "Cách mạng Cu-ba",
+      "Ngày 1/1/1959, cách mạng thắng lợi, lật đổ chế độ độc tài Ba-ti-xta; trở thành nguồn cổ vũ cho khu vực."
+    ],
+    [
+      "Các mốc cần nhớ",
+      "Tấn công Môn-ca-đa (1953), trở về trên tàu Gran-ma (1956), thắng lợi cách mạng (1959)."
+    ],
+    [
+      "Ni-ca-ra-goa",
+      "Phong trào đấu tranh chịu tác động của can thiệp từ bên ngoài; cần chú ý mốc năm 1990 và bài học giữ vững độc lập, tự chủ."
+    ]
+  ]
+},
+{
+  "type": "review",
+  "num": 8,
+  "question": "Nhật Bản: kinh tế và khoa học – công nghệ",
+  "book": "LỊCH SỬ · Bài 12 · Mục 2a (Nhật Bản) · SGK trang 54–55",
+  "lesson": "BÀI 12. KHU VỰC MỸ LA-TINH VÀ CHÂU Á TỪ NĂM 1945 ĐẾN NĂM 1991",
+  "focus": "Nhật Bản",
+  "location": "Lịch sử · Mục 2a · SGK trang 54–55",
+  "related": "Trắc nghiệm 14, 15; Tự luận 2",
+  "topics": [
+    [
+      "Sau Chiến tranh thế giới thứ hai",
+      "Tiến hành cải cách dân chủ, trong đó có cải cách ruộng đất, loại bỏ chủ nghĩa quân phiệt."
+    ],
+    [
+      "Kinh tế 1953–1973",
+      "Phát triển nhanh, đạt giai đoạn “thần kì”; cuối thập niên 1960 vươn lên đứng thứ hai trong thế giới tư bản."
+    ],
+    [
+      "Từ những năm 1970",
+      "Trở thành một trong ba trung tâm kinh tế – tài chính lớn của thế giới."
+    ],
+    [
+      "Khoa học – công nghệ",
+      "Đẩy mạnh ứng dụng khoa học – kĩ thuật, mua bằng sáng chế và nghiên cứu phục vụ sản xuất dân dụng."
+    ]
+  ]
+},
+{
+  "type": "review",
+  "num": 9,
+  "question": "Ấn Độ: độc lập và chính sách đối ngoại",
+  "book": "LỊCH SỬ · Bài 12 · Mục 2c (Ấn Độ) · SGK trang 57",
+  "lesson": "BÀI 12. KHU VỰC MỸ LA-TINH VÀ CHÂU Á TỪ NĂM 1945 ĐẾN NĂM 1991",
+  "focus": "Ấn Độ",
+  "location": "Lịch sử · Mục 2c · SGK trang 57",
+  "related": "Trắc nghiệm 13",
+  "topics": [
+    [
+      "Mốc độc lập",
+      "Năm 1947, Ấn Độ giành được độc lập; năm 1950 thành lập nước Cộng hòa Ấn Độ."
+    ],
+    [
+      "Đối ngoại",
+      "Thực hiện chính sách hòa bình, trung lập tích cực, ủng hộ phong trào đấu tranh giải phóng dân tộc."
+    ],
+    [
+      "Ghi nhớ",
+      "Phân biệt chính sách trung lập tích cực với việc tham gia các khối quân sự đối đầu."
+    ]
+  ]
+},
+{
+  "type": "review",
+  "num": 10,
+  "question": "Dịch vụ: giao thông vận tải và bưu chính – viễn thông",
+  "book": "ĐỊA LÍ · Bài 10 · Mục 2 (Một số ngành dịch vụ) · SGK trang 153–156",
+  "lesson": "BÀI 10. DỊCH VỤ",
+  "focus": "Giao thông vận tải và bưu chính – viễn thông",
+  "location": "Địa lí · Mục 2 · SGK trang 153–156",
+  "related": "Trắc nghiệm 17, 18",
+  "topics": [
+    [
+      "Giao thông đường bộ",
+      "Mạng lưới giao thông phát triển; Quốc lộ 1 là trục đường bộ Bắc – Nam nối Lạng Sơn với Cà Mau."
+    ],
+    [
+      "Các loại hình khác",
+      "Có đường sắt, đường biển, đường thủy nội địa và hàng không; các đầu mối quan trọng gồm Hà Nội, Đà Nẵng, TP. Hồ Chí Minh."
+    ],
+    [
+      "Bưu chính – viễn thông",
+      "Dịch vụ viễn thông phát triển nhanh, trong đó viễn thông di động phát triển mạnh."
+    ],
+    [
+      "Vai trò",
+      "Gắn kết các vùng, hỗ trợ sản xuất, trao đổi hàng hóa và đáp ứng nhu cầu liên lạc của người dân."
+    ]
+  ]
+},
+{
+  "type": "review",
+  "num": 11,
+  "question": "Trung du và miền núi phía Bắc: phạm vi và vị trí",
+  "book": "ĐỊA LÍ · Bài 12 · Mục 1 (Vị trí địa lí và phạm vi lãnh thổ) · SGK trang 158",
+  "lesson": "BÀI 12. VÙNG TRUNG DU VÀ MIỀN NÚI PHÍA BẮC",
+  "focus": "Vị trí địa lí và phạm vi lãnh thổ",
+  "location": "Địa lí · Mục 1 · SGK trang 158",
+  "related": "Trắc nghiệm 16, 19, 20, 22",
+  "topics": [
+    [
+      "Phạm vi",
+      "Theo SGK cập nhật, vùng gồm 9 tỉnh; chia thành hai tiểu vùng Đông Bắc và Tây Bắc."
+    ],
+    [
+      "Diện tích",
+      "Năm 2024, vùng có diện tích khoảng 92,5 nghìn km², chiếm khoảng 27,9% diện tích cả nước."
+    ],
+    [
+      "Tiếp giáp",
+      "Phía bắc và phía tây có đường biên giới trên đất liền với Trung Quốc và Lào."
+    ],
+    [
+      "Ý nghĩa vị trí",
+      "Thuận lợi cho giao lưu kinh tế với các vùng trong nước và với các quốc gia láng giềng."
+    ]
+  ]
+},
+{
+  "type": "review",
+  "num": 12,
+  "question": "Trung du và miền núi phía Bắc: thiên nhiên và kinh tế",
+  "book": "ĐỊA LÍ · Bài 12 · Mục 2 và Mục 4 · SGK trang 159–165",
+  "lesson": "BÀI 12. VÙNG TRUNG DU VÀ MIỀN NÚI PHÍA BẮC",
+  "focus": "Điều kiện tự nhiên và kinh tế",
+  "location": "Địa lí · Mục 2 và 4 · SGK trang 159–165",
+  "related": "Trắc nghiệm 21, 23, 24; Tự luận 3; Tự tìm hiểu 3",
+  "topics": [
+    [
+      "Đông Bắc",
+      "Núi thấp, trung bình và đồi bát úp; dãy núi hình cánh cung; chịu ảnh hưởng rõ của gió mùa Đông Bắc nên mùa đông lạnh."
+    ],
+    [
+      "Tây Bắc",
+      "Núi cao, hiểm trở, nổi bật là Hoàng Liên Sơn; khí hậu phân hóa theo độ cao, ít chịu gió mùa Đông Bắc hơn."
+    ],
+    [
+      "Tài nguyên",
+      "Có a-pa-tít ở Lào Cai; hệ thống sông ngòi miền núi tạo tiềm năng thủy điện rất lớn."
+    ],
+    [
+      "Nông nghiệp đặc thù",
+      "Thích hợp cây công nghiệp cận nhiệt, cây dược liệu, cây ăn quả ôn đới; các cao nguyên và đồng cỏ thuận lợi chăn nuôi gia súc lớn."
+    ]
+  ]
+},
+{
+  "type": "review",
+  "num": 13,
+  "question": "Đồng bằng sông Hồng: vị trí và tự nhiên",
+  "book": "ĐỊA LÍ · Bài 13 · Mục 1–2 · SGK trang 166–168",
+  "lesson": "BÀI 13. VÙNG ĐỒNG BẰNG SÔNG HỒNG",
+  "focus": "Vị trí và điều kiện tự nhiên",
+  "location": "Địa lí · Mục 1–2 · SGK trang 166–168",
+  "related": "Trắc nghiệm 25, 26, 27, 28, 29, 30",
+  "topics": [
+    [
+      "Phạm vi",
+      "Vùng có diện tích nhỏ nhất trong các vùng kinh tế – xã hội; gồm Hà Nội, Hải Phòng, Bắc Ninh, Quảng Ninh, Hưng Yên, Ninh Bình."
+    ],
+    [
+      "Vị trí",
+      "Tiếp giáp Trung Quốc, Trung du và miền núi phía Bắc, Bắc Trung Bộ; phía đông hướng ra vịnh Bắc Bộ."
+    ],
+    [
+      "Địa hình – đất",
+      "Phần lớn là đồng bằng châu thổ tương đối bằng phẳng; đất phù sa thuận lợi cho trồng lúa và cây lương thực."
+    ],
+    [
+      "Khí hậu",
+      "Nhiệt đới ẩm gió mùa, có một mùa đông lạnh, thuận lợi phát triển cây trồng đa dạng."
+    ]
+  ]
+},
+{
+  "type": "review",
+  "num": 14,
+  "question": "Đồng bằng sông Hồng: dân cư và nguồn lao động",
+  "book": "ĐỊA LÍ · Bài 13 · Mục 3 (Dân cư, xã hội) · SGK trang 168–169",
+  "lesson": "BÀI 13. VÙNG ĐỒNG BẰNG SÔNG HỒNG",
+  "focus": "Dân cư và nguồn lao động",
+  "location": "Địa lí · Mục 3 · SGK trang 168–169",
+  "related": "Tự luận 4; Tự tìm hiểu 4",
+  "topics": [
+    [
+      "Quy mô lao động",
+      "Năm 2024 có khoảng 12,3 triệu người từ 15 tuổi trở lên, chiếm 49,6% tổng số dân toàn vùng."
+    ],
+    [
+      "Chất lượng lao động",
+      "Nguồn lao động dồi dào, có kinh nghiệm, tỉ lệ lao động qua đào tạo cao."
+    ],
+    [
+      "Phân bố",
+      "Lao động công nghiệp, xây dựng và dịch vụ chiếm tỉ lệ lớn; tập trung nhiều lao động chất lượng cao tại Hà Nội và Hải Phòng."
+    ],
+    [
+      "Tác động",
+      "Thuận lợi thu hút đầu tư và phát triển kinh tế, đồng thời tạo sức ép về việc làm, nhà ở và hạ tầng đô thị."
+    ]
+  ]
+},
   {
     "type": "mc",
     "num": 1,
@@ -574,55 +991,79 @@ const questions = [
     ]
   },
   {
-    "type": "self",
-    "num": 1,
-    "question": "Sự can thiệp và mở rộng ảnh hưởng của Mỹ và Liên Xô trong thời kì Chiến tranh lạnh (1947–1989) đã tác động như thế nào đến tình hình Việt Nam?",
-    "title": "Gợi ý",
-    "bullets": [
-      "Việt Nam trở thành một trong những điểm nóng của Chiến tranh lạnh.",
-      "Mỹ can thiệp quân sự và tiến hành chiến tranh ở Việt Nam; Liên Xô ủng hộ, hỗ trợ Việt Nam trong cuộc đấu tranh.",
-      "Chiến tranh gây tổn thất nặng nề, đồng thời gắn với cuộc đấu tranh giành độc lập, thống nhất đất nước."
-    ],
-    "why": "Nêu rõ hai hình thức tác động khác nhau của Mỹ và Liên Xô, tránh đánh đồng vai trò."
-  },
+  "type": "self",
+  "num": 1,
+  "question": "Sự can thiệp và mở rộng ảnh hưởng của Mỹ và Liên Xô trong thời kì Chiến tranh lạnh (1947–1989) đã tác động như thế nào đến tình hình Việt Nam?",
+  "title": "Gợi ý",
+  "selfLines": [
+    {
+      "marker": "-",
+      "text": "Mỹ đã giúp thực dân Pháp tiến hành chiến tranh xâm lược (1950 – 1954). Sau đó, Mỹ thiết lập, hỗ trợ chính quyền ở miền Nam, trực tiếp tiến hành chiến tranh xâm lược ở miền Nam và chống phá công cuộc xây dựng chủ nghĩa xã hội ở miền Bắc (1954 – 1975)."
+    },
+    {
+      "marker": "-",
+      "text": "Liên Xô đã ủng hộ cuộc kháng chiến chống thực dân Pháp (1950 – 1954), đồng thời ủng hộ công cuộc xây dựng chủ nghĩa xã hội ở miền Bắc và cuộc kháng chiến chống Mỹ, cứu nước, thống nhất đất nước của nhân dân ta (1954 – 1975)."
+    }
+  ]
+},
   {
-    "type": "self",
-    "num": 2,
-    "question": "Sự can thiệp và mở rộng ảnh hưởng của Mỹ và Liên Xô trong thời kì Chiến tranh lạnh đã tác động như thế nào đến tình hình bán đảo Triều Tiên?",
-    "title": "Gợi ý",
-    "bullets": [
-      "Bán đảo Triều Tiên bị chia cắt thành hai nhà nước năm 1948 trong bối cảnh đối đầu Đông – Tây.",
-      "Chiến tranh Triều Tiên diễn ra từ năm 1950 đến năm 1953, có sự tham gia, hỗ trợ từ các bên liên quan.",
-      "Hiệp định đình chiến năm 1953 không tạo ra hiệp ước hòa bình, nên tình trạng chia cắt và căng thẳng vẫn kéo dài."
-    ],
-    "why": "Từ khóa: chia cắt – chiến tranh 1950–1953 – hệ lụy lâu dài."
-  },
+  "type": "self",
+  "num": 2,
+  "question": "Sự can thiệp và mở rộng ảnh hưởng của Mỹ và Liên Xô trong thời kì Chiến tranh lạnh đã tác động như thế nào đến tình hình bán đảo Triều Tiên?",
+  "title": "Gợi ý",
+  "selfLines": [
+    {
+      "marker": "",
+      "text": "Tại bán đảo Triều Tiên:"
+    },
+    {
+      "marker": "-",
+      "text": "Sự can thiệp của hai siêu cường đã chia cắt đất nước này thành hai nửa: Mỹ ủng hộ thành lập Nhà nước Đại Hàn quốc ở phía nam (8 – 1948)."
+    },
+    {
+      "marker": "-",
+      "text": "Trong khi Liên Xô ủng hộ thành lập Nhà nước Cộng hoà Dân chủ nhân dân Triều Tiên ở phía bắc (9 – 1948). Sự đối đầu này dẫn đến cuộc chiến tranh tàn khốc (1950 – 1953) với sự viện trợ và tham gia trực tiếp của cả hai phe."
+    }
+  ]
+},
   {
-    "type": "self",
-    "num": 3,
-    "question": "Em hãy cho biết thế mạnh nông nghiệp đặc thù từ sự phân hóa địa hình và khí hậu của vùng Trung du và miền núi phía Bắc.",
-    "title": "Gợi ý",
-    "bullets": [
-      "Khí hậu phân hóa theo độ cao thuận lợi cho cây chè, cây dược liệu, cây ăn quả cận nhiệt và ôn đới.",
-      "Đồi núi, đồng cỏ và cao nguyên tạo điều kiện chăn nuôi gia súc lớn.",
-      "Các thung lũng, cánh đồng giữa núi phù hợp với trồng lúa, ngô và cây lương thực."
-    ],
-    "why": "Liên hệ điều kiện tự nhiên với loại cây trồng, vật nuôi phù hợp."
-  },
+  "type": "self",
+  "num": 3,
+  "question": "Em hãy cho biết thế mạnh nông nghiệp đặc thù từ sự phân hóa địa hình và khí hậu của vùng Trung du và miền núi phía Bắc.",
+  "title": "Gợi ý",
+  "selfLines": [
+    {
+      "marker": "o",
+      "text": "Đông Bắc: Địa hình đồi bát úp kết hợp mùa đông lạnh tạo thế mạnh hình thành các vùng chuyên canh cây công nghiệp cận nhiệt, cây ăn quả, cây dược liệu ôn đới."
+    },
+    {
+      "marker": "o",
+      "text": "Tây Bắc: Các cao nguyên đá vôi bằng phẳng kết hợp khí hậu phân hóa theo độ cao là điều kiện lý tưởng để chăn nuôi gia súc lớn (bò sữa) và trồng các loại cây đặc sản vùng ôn đới núi cao."
+    }
+  ]
+},
   {
-    "type": "self",
-    "num": 4,
-    "question": "Em hãy cho biết những ảnh hưởng của nguồn lao động đến sự phát triển kinh tế – xã hội của vùng Đồng bằng sông Hồng.",
-    "title": "Gợi ý",
-    "bullets": [
-      "Nguồn lao động đông, trình độ khá cao tạo thuận lợi phát triển công nghiệp, dịch vụ và thu hút đầu tư.",
-      "Kinh nghiệm sản xuất góp phần nâng cao hiệu quả nông nghiệp và các ngành nghề truyền thống.",
-      "Lao động đông cũng đặt ra sức ép về việc làm, đào tạo nghề, nhà ở và hạ tầng đô thị."
-    ],
-    "why": "Nêu cả thuận lợi và khó khăn để câu trả lời cân đối."
-  }
+  "type": "self",
+  "num": 4,
+  "question": "Em hãy cho biết những ảnh hưởng của nguồn lao động đến sự phát triển kinh tế – xã hội của vùng Đồng bằng sông Hồng.",
+  "title": "Gợi ý",
+  "selfLines": [
+    {
+      "marker": "o",
+      "text": "Ảnh hưởng:"
+    },
+    {
+      "marker": "-",
+      "text": "Tích cực: Nguồn lao động dồi dào, trình độ cao là cơ sở thu hút đầu tư, tạo động lực phát triển kinh tế, đặc biệt là các ngành công nghiệp công nghệ cao và dịch vụ."
+    },
+    {
+      "marker": "-",
+      "text": "Thách thức: Lao động tập trung đông ở các đô thị gây khó khăn cho việc giải quyết việc làm tại chỗ."
+    }
+  ]
+}
 ];
-const sections=[{type:'mc',label:'TRẮC NGHIỆM'},{type:'essay',label:'TỰ LUẬN'},{type:'self',label:'TỰ TÌM HIỂU'}];
+const sections=[{type:'review',label:'NỘI DUNG ÔN TẬP'},{type:'mc',label:'TRẮC NGHIỆM'},{type:'essay',label:'TỰ LUẬN'},{type:'self',label:'TỰ TÌM HIỂU'}];
 let index=0,opened=false,started=false;
 const $=s=>document.querySelector(s);
 const slide=$('#slide'), reveal=$('#reveal'),jump=$('#jump');
@@ -632,11 +1073,19 @@ function sectionItems(type){return questions.filter(q=>q.type===type)}
 function toIndex(type,num=1){return questions.findIndex(q=>q.type===type&&q.num===num)}
 function heading(q){return '<div class="question-label">Câu '+String(q.num).padStart(2,'0')+'</div><div class="question">'+escapeHtml(q.question)+'</div>';}
 function optMarkup(q){return '<div class="options">'+Object.entries(q.options).map(([letter,txt])=>'<div class="option '+(opened?(letter===q.answer?'right':'dim'):'')+'"><span class="letter">'+letter+'.</span><span class="opt-body">'+escapeHtml(txt)+'</span></div>').join('')+'</div>';}
+function reviewMarkup(q){
+ return '<div class="review-title">'+escapeHtml(q.lesson)+'</div>'+ 
+ '<div class="review-focus">'+escapeHtml(q.focus)+'</div>'+ 
+ '<div class="review-location">'+escapeHtml(q.location)+'</div>'+ 
+ '<div class="review-topics">'+q.topics.map(pair=>'<div class="review-topic"><strong>'+escapeHtml(pair[0])+':</strong> '+escapeHtml(pair[1])+'</div>').join('')+'</div>'+ 
+ '<div class="review-related">Câu hỏi liên quan: '+escapeHtml(q.related)+'</div>';
+}
 function answerMarkup(q){
  if(q.type==='mc')return '<section class="answer"><div class="answerline">Đáp án: '+q.answer+'</div><div class="why">'+escapeHtml(q.why)+'</div></section>';
  let text='<section class="answer"><div class="answerline">'+escapeHtml(q.title)+'</div>';
  if(q.blocks)text+='<div class="essayblocks">'+q.blocks.map(b=>'<div class="essayblock '+(b.level?'indent':'')+'"><span class="bulletmark">'+(b.level?'–':'−')+'</span><span>'+escapeHtml(b.text)+'</span></div>').join('')+'</div>';
  if(q.bullets)text+='<ul>'+q.bullets.map(b=>'<li>'+escapeHtml(b)+'</li>').join('')+'</ul>';
+  if(q.selfLines)text+='<div class="self-lines">'+q.selfLines.map(item=>'<div class="self-line '+(item.marker?'':'no-marker')+'"><span class="self-marker">'+escapeHtml(item.marker)+'</span><span>'+escapeHtml(item.text)+'</span></div>').join('')+'</div>';
  if(q.rows)text+='<div class="compare"><div class="head"></div><div class="head">ĐÔNG BẮC</div><div class="head">TÂY BẮC</div>'+q.rows.map(row=>'<div class="side">'+escapeHtml(row.label)+'</div><div>'+escapeHtml(row.east)+'</div><div>'+escapeHtml(row.west)+'</div>').join('')+'</div>';
  if(q.why)text+='<p class="notes">'+escapeHtml(q.why)+'</p>';
  return text+'</section>';
@@ -644,19 +1093,23 @@ function answerMarkup(q){
 function render(rebuildJump=true){
  const q=questions[index], list=sectionItems(q.type),sectionIndex=list.findIndex(x=>x.num===q.num);
  for(const el of document.querySelectorAll('.tab')){const active=el.dataset.type===q.type;el.setAttribute('aria-selected',String(active));}
- if(rebuildJump){jump.innerHTML=list.map((o,i)=>'<option value="'+o.num+'">Câu '+String(o.num).padStart(2,'0')+' / '+list.length+'</option>').join('');}
+ if(rebuildJump){jump.innerHTML=list.map((o,i)=>'<option value="'+o.num+'">'+(q.type==='review'?'Mục ':'Câu ')+String(o.num).padStart(2,'0')+' / '+list.length+'</option>').join('');}
  jump.value=q.num;
- slide.innerHTML=heading(q)+(q.type==='mc'?optMarkup(q):'')+(opened?answerMarkup(q):'');
+ slide.innerHTML=q.type==='review'?reviewMarkup(q):heading(q)+(q.type==='mc'?optMarkup(q):'')+(opened?answerMarkup(q):'');
+ slide.classList.toggle('review-slide',q.type==='review');
  slide.classList.remove('tight','tighter');
  if(slide.scrollHeight>slide.clientHeight+3)slide.classList.add('tight');
  if(slide.scrollHeight>slide.clientHeight+3)slide.classList.add('tighter');
  slide.scrollTop=0;
+ reveal.hidden=q.type==='review';
  reveal.textContent=opened?'Ẩn đáp án':q.type==='self'?'Hiện gợi ý':'Hiện đáp án';reveal.setAttribute('aria-expanded',String(opened));
  $('#prev').disabled=index===0;$('#next').disabled=index===questions.length-1;
- document.title='Câu '+q.num+' – '+sectionOf(q).label+' – Ôn tập Lịch sử và Địa lí 9';
+ $('#prev').textContent=q.type==='review'?'← Mục trước':'← Câu trước';
+ $('#next').textContent=q.type==='review'?'Mục tiếp →':'Câu tiếp →';
+ document.title=(q.type==='review'?'Mục ':'Câu ')+q.num+' – '+sectionOf(q).label+' – Ôn tập Lịch sử và Địa lí 9';
 }
-function go(i){if(i<0||i>=questions.length)return;index=i;opened=false;render(true)}
-function toggle(){opened=!opened;render(false)}
+function go(i){if(i<0||i>=questions.length)return;index=i;opened=questions[index].type==='review';render(true)}
+function toggle(){if(questions[index].type==='review')return;opened=!opened;render(false)}
 function startQuiz(){if(started)return;started=true;$('#app').classList.add('started');go(0);}
 $('#start').addEventListener('click',startQuiz);
 $('#prev').addEventListener('click',()=>go(index-1));$('#next').addEventListener('click',()=>go(index+1));reveal.addEventListener('click',toggle);
